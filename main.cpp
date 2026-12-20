@@ -69,7 +69,6 @@ void shfaqPlanin(const vector<Provim>& provimet) {
     }
 }
 
-// BLENDIN HAXHIU
 void kerkoPrioritetin(const vector<Provim>& provimet) {
     if (provimet.empty()) {
         cout << "\nNuk ka te dhena.\n";
