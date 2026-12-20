@@ -70,7 +70,6 @@ void shfaqPlanin(const vector<Provim>& provimet) {
     }
 }
 
-// BLENDIN HAXHIU - Priority calculation
 int kerkoPrioritetin(const vector<Provim>& provimet) {
     if (provimet.empty()) {
         return -1;
