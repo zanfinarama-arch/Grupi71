@@ -13,6 +13,32 @@ struct Provim {
     double oreTotale;   // Sa ore ne total duhen per t'u pergatitur
 };
 
+int lexoInt(const string& mesazhi, int minVal, int maxVal) {
+    int vlera;
+    while (true) {
+        cout << mesazhi;
+        if (cin >> vlera && vlera >= minVal && vlera <= maxVal) {
+            return vlera;
+        }
+        cout << "Hyrje e pavlefshme! Jep nje numer nga " << minVal << " ne " << maxVal << ".\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+double lexoDoublePozitiv(const string& mesazhi) {
+    double vlera;
+    while (true) {
+        cout << mesazhi;
+        if (cin >> vlera && vlera > 0.0) {
+            return vlera;
+        }
+        cout << "Hyrje e pavlefshme! Jep nje numer me te madh se 0.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
 void shtoProvim(vector<Provim>& provimet) {
     Provim p;
 
@@ -20,15 +46,13 @@ void shtoProvim(vector<Provim>& provimet) {
 
     cout << "\nEmri i lendes: ";
     getline(cin, p.lenda);
+    if (p.lenda.empty()) {
+        p.lenda = "Pa emer";
+    }
 
-    cout << "Sa dite kane mbetur deri ne provim? ";
-    cin >> p.diteMbetur;
-
-    cout << "Veshtiresia (1 - shume lehte, 5 - shume veshtire): ";
-    cin >> p.veshtiresia;
-
-    cout << "Sa ore ne total mendon qe te duhen per mesim? ";
-    cin >> p.oreTotale;
+    p.diteMbetur = lexoInt("Sa dite kane mbetur deri ne provim? ", 0, 3650);
+    p.veshtiresia = lexoInt("Veshtiresia (1 - shume lehte, 5 - shume veshtire): ", 1, 5);
+    p.oreTotale = lexoDoublePozitiv("Sa ore ne total mendon qe te duhen per mesim? ");
 
     provimet.push_back(p);
     cout << "Provimi u shtua me sukses!\n";
@@ -87,8 +111,10 @@ int kerkoPrioritetin(const vector<Provim>& provimet) {
     double scoreMax = -1.0;
 
     for (size_t i = 0; i < provimet.size(); i++) {
-        double score = (provimet[i].veshtiresia * 2.0) /
-            (provimet[i].diteMbetur > 0 ? provimet[i].diteMbetur : 0.5);
+        double diteEfektive = (provimet[i].diteMbetur > 0)
+            ? static_cast<double>(provimet[i].diteMbetur)
+            : 0.5;
+        double score = (provimet[i].veshtiresia * 2.0) / diteEfektive;
 
         if (score > scoreMax) {
             scoreMax = score;
@@ -108,8 +134,7 @@ int main() {
         cout << "2. Shfaq planin e mesimit\n";
         cout << "3. Shfaq provimin me prioritet me te larte\n";
         cout << "0. Dil\n";
-        cout << "Zgjedhja juaj: ";
-        cin >> zgjedhja;
+        zgjedhja = lexoInt("Zgjedhja juaj: ", 0, 3);
 
         if (zgjedhja == 1) {
             shtoProvim(provimet);
@@ -126,5 +151,6 @@ int main() {
         }
     } while (zgjedhja != 0);
 
+    cout << "Dalje nga programi.\n";
     return 0;
 }
