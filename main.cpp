@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -69,10 +70,10 @@ void shfaqPlanin(const vector<Provim>& provimet) {
     }
 }
 
-void kerkoPrioritetin(const vector<Provim>& provimet) {
+// BLENDIN HAXHIU - Priority calculation
+int kerkoPrioritetin(const vector<Provim>& provimet) {
     if (provimet.empty()) {
-        cout << "\nNuk ka te dhena.\n";
-        return;
+        return -1;
     }
 
     int indeksiMax = 0;
@@ -89,49 +90,6 @@ void kerkoPrioritetin(const vector<Provim>& provimet) {
         }
     }
 
-    cout << "\n>>> Lenda me prioritetin ME TE LARTE eshte: "
-         << provimet[indeksiMax].lenda
-         << " (" << provimet[indeksiMax].diteMbetur
-         << " dite mbetur, veshtiresia "
-         << provimet[indeksiMax].veshtiresia << "/5)\n";
+    return indeksiMax;
 }
 
-int main() {
-    vector<Provim> provimet;
-    int zgjedhja;
-
-    do {
-        cout << "\n=== SMART EXAM PLANNER ===\n";
-        cout << "1. Shto nje provim\n";
-        cout << "2. Shfaq planin ditor te mesimit\n";
-        cout << "3. Trego cila lende eshte prioriteti #1\n";
-        cout << "0. Dil\n";
-
-        cout << "Zgjedhja: ";
-        cin >> zgjedhja;
-
-        switch (zgjedhja) {
-            case 1:
-                shtoProvim(provimet);
-                break;
-
-            case 2:
-                shfaqPlanin(provimet);
-                break;
-
-            case 3:
-                kerkoPrioritetin(provimet);
-                break;
-
-            case 0:
-                cout << "Suksese ne provime!\n";
-                break;
-
-            default:
-                cout << "Zgjedhje e gabuar.\n";
-        }
-
-    } while (zgjedhja != 0);
-
-    return 0;
-}
