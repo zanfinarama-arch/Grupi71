@@ -152,5 +152,6 @@ int main() {
     } while (zgjedhja != 0);
 
     cout << "Dalje nga programi.\n";
+    
     return 0;
 }
