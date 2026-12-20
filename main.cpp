@@ -96,9 +96,11 @@ void kerkoPrioritetin(const vector<Provim>& provimet) {
          << provimet[indeksiMax].veshtiresia << "/5)\n";
 }
 
+
+
 int main() {
     vector<Provim> provimet;
-    int zgjedhja;
+    int zgjedhja = -1;
 
     do {
         cout << "\n=== SMART EXAM PLANNER ===\n";
@@ -108,7 +110,21 @@ int main() {
         cout << "0. Dil\n";
 
         cout << "Zgjedhja: ";
-        cin >> zgjedhja;
+
+        // Validimi i hyrjes se perdoruesit
+        if (!(cin >> zgjedhja)) {
+            if (cin.eof()) {
+                return 0;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            cout << "Gabim! Vendosni nje numer nga 0 deri ne 3.\n";
+
+            zgjedhja = -1;
+            continue;
+        }
 
         switch (zgjedhja) {
             case 1:
